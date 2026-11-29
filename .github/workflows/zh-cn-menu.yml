@@ -11,6 +11,7 @@ on:
       - 'MenuZhCN.dll'
       - 'ReadMe.md'
       - 'Plugins/Compiled/**/*.dll'
+      - 'Plugins/Compiled/PickIt/Pickit Rules/*.txt'
 permissions:
   contents: read
 jobs:
@@ -38,6 +39,7 @@ jobs:
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           Expand-Archive $base $package
           Copy-Item ReadMe.md $package -Force
+          Copy-Item -LiteralPath 'Plugins/Compiled/PickIt/Pickit Rules' -Destination (Join-Path $package 'Plugins/Compiled/PickIt') -Recurse -Force
           dotnet run --project localization/build -c Release -- "$pwd" $package --source $english
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $old = Join-Path $env:RUNNER_TEMP 'original-favorites.json'

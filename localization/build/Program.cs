@@ -59,6 +59,7 @@ internal static class Program
             resolver.AddSearchDirectory(Path.GetDirectoryName(Path.Combine(root, relative))!);
             using var dll = AssemblyDefinition.ReadAssembly(Path.Combine(root, relative), options);
             var module = dll.MainModule;
+            if (name == "PickIt") PickItRules.Fix(module);
             if (settings.TryGetValue(name, out var fields))
             {
                 foreach (var (key, label) in fields)

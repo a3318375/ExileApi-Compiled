@@ -107,6 +107,7 @@ internal static class Verify
             if (!visible.Contains("本软件可免费使用。") || !visible.Contains("打开使用指南") ||
                 !visible.Contains("生命与能量护盾条 (HealthBars)")) throw new InvalidDataException(visible);
             Console.WriteLine("Rendered the Chinese help panel and bilingual plugin selector.");
+            VerifyPickIt.Run(cwd);
         }
         finally
         {
