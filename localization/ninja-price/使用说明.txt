@@ -1,0 +1,14 @@
+Ninja Price 地面传奇名称简体中文补丁
+
+先退出 HUD。在已有的 Ninja Price 插件目录里，按下面与你安装方式相符的一种更新。
+
+• 源码版：在 Plugins/Source 下找到包含 Ninja Price.csproj 的文件夹。把压缩包 source 文件夹里的内容复制进去，覆盖同名文件。
+• DLL 版：在 Plugins/Compiled 下找到现有的 Ninja Pricer.dll，用压缩包 compiled 文件夹里的同名文件替换它。
+
+重新启动 HUD。F12 中 Ninja Price 原来能显示英文传奇名的设置可以继续用。
+源码版如果用插件更新器重新拉取英文上游，可能需要再次覆盖。插件的自定义配置、价格缓存和提示音可以保留。
+
+本补丁基于 exApiTools/Get-Chaos-Value 的 ff6ac785。传奇名称对照取自流亡编年史的英文和简体中文词条。没有查到译名的候选沿用原文。
+https://github.com/exApiTools/Get-Chaos-Value/tree/ff6ac785dab394b2fff59afd7c19529f75e0b4e6
+https://poedb.tw/us/Unique_item
+https://poedb.tw/cn/Unique_item

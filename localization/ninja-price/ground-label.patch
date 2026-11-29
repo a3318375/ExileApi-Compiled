@@ -1,0 +1,16 @@
+diff --git a/Ninja Price/Main/Render.cs b/Ninja Price/Main/Render.cs
+index ba8c626..261b1c1 100644
+--- a/Ninja Price/Main/Render.cs	
++++ b/Ninja Price/Main/Render.cs	
+@@ -1380,8 +1380,9 @@ public partial class Main
+                                 var backgroundColor = isValuable
+                                     ? Settings.UniqueIdentificationSettings.ValuableUniqueItemNameBackgroundColor
+                                     : Settings.UniqueIdentificationSettings.UniqueItemNameBackgroundColor;
+-                                var (text, ratio) = Enumerable.Range(1, item.UniqueNameCandidates.Count).Select(perOneLine =>
+-                                        string.Join('\n', MoreLinq.Extensions.BatchExtension.Batch(item.UniqueNameCandidates, perOneLine)
++                                var names = item.UniqueNameCandidates.ConvertAll(GroundUniqueNames.ForDisplay);
++                                var (text, ratio) = Enumerable.Range(1, names.Count).Select(perOneLine =>
++                                        string.Join('\n', MoreLinq.Extensions.BatchExtension.Batch(names, perOneLine)
+                                             .Select(onLine => string.Join(" / ", onLine))))
+                                     .Select(text => (text, ratio: GetRatio(text)))
+                                     .MaxBy(x => x.ratio);

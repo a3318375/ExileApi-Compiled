@@ -1,0 +1,48 @@
+name: Ninja Price 地面传奇中文名
+on:
+  workflow_dispatch:
+  push:
+    branches: [zh-cn-menu]
+    paths:
+      - 'localization/ninja-price/**'
+      - '.github/workflows/ninja-price-zh-cn.yml'
+      - 'ExileCore.dll'
+      - 'Hexa.NET.ImGui.dll'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: exApiTools/Get-Chaos-Value
+          ref: ff6ac785dab394b2fff59afd7c19529f75e0b4e6
+          path: ninja-input
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: 生成可选插件包并验证传奇名
+        shell: pwsh
+        run: |
+          $localization = Join-Path $pwd 'localization/ninja-price'
+          git -C ninja-input apply --ignore-space-change "$localization/ground-label.patch"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $project = Join-Path $pwd 'ninja-input/Ninja Price'
+          Copy-Item "$localization/GroundUniqueNames.cs" "$project/Main"
+          $stage = New-Item "$env:RUNNER_TEMP/ninja-package" -ItemType Directory
+          Copy-Item $project "$stage/source" -Recurse
+          Copy-Item "$localization/使用说明.txt" $stage
+          dotnet build "$project/Ninja Price.csproj" -c Release "-p:exapiPackage=$pwd" -o "$env:RUNNER_TEMP/ninja-output"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $compiled = New-Item "$stage/compiled" -ItemType Directory
+          Copy-Item "$env:RUNNER_TEMP/ninja-output/Ninja Pricer.dll" $compiled
+          dotnet run --file "$localization/verify.cs" -- "$compiled/Ninja Pricer.dll"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Compress-Archive -Path "$stage/*" -DestinationPath "$env:RUNNER_TEMP/Ninja-Price-zh-CN.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ninja-Price-zh-CN
+          path: ${{ runner.temp }}/Ninja-Price-zh-CN.zip
+          if-no-files-found: error
