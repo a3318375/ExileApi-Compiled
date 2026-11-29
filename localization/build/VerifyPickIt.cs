@@ -14,9 +14,9 @@ internal static class VerifyPickIt
         if (Directory.Exists(pluginDir)) throw new InvalidOperationException("PickIt fixture already exists");
         try
         {
-            var settings = type.GetProperty("Settings")!;
-            var declared = settings.DeclaringType!.GetProperty("Settings")!;
-            declared.SetValue(plugin, Activator.CreateInstance(declared.PropertyType));
+            var settings = Activator.CreateInstance(pickIt.GetType("PickIt.PickItSettings")!);
+            type.BaseType!.GetProperty("_Settings", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)!
+                .SetValue(plugin, settings);
             var dir = type.GetProperty("DirectoryFullName")!;
             dir.DeclaringType!.GetProperty(dir.Name)!.SetValue(plugin, pluginDir);
             const BindingFlags flags = BindingFlags.NonPublic | BindingFlags.Instance;
