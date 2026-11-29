@@ -7,6 +7,8 @@ Compiled ExileAPI
 
 菜单中的游戏术语参照流亡编年史简体版。译文位于 `localization/zh-CN`，此分支的 GitHub Actions 使用 Windows 从对应的英文版本重新生成中文发行包。[流亡编年史](https://poedb.tw/cn/)
 
+已安装 **Ninja Price** 的玩家，可以单独更新这个插件，让地上未鉴定传奇的候选名称显示为简体中文。压缩包内附源码版和 DLL 版的覆盖说明。[下载地面传奇中文名补丁](https://raw.githubusercontent.com/a3318375/ExileApi-Compiled/zh-cn-menu/optional/Ninja-Price-zh-CN.zip)
+
 It is highly recommended that you use the [limited user method explained here](https://www.ownedcore.com/forums/mmo/path-of-exile/poe-bots-programs/676345-run-poe-limited-user.html).
 
 This reads the memory of the Path of Exile client application and displays it on transparent overlay.
