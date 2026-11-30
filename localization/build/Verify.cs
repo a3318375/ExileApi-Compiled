@@ -59,8 +59,10 @@ internal static class Verify
         const string english = "Core++Font Settings++Font Size", chinese = "核心++字体设置++字号";
         if (map.GetValueOrDefault(english) != chinese) throw new InvalidDataException("Font size breadcrumb");
         const string external = "MyOtherPlugin++My own label";
+        const string legacy = "Skill_DPS.Core++Font Size", current = "Skill_DPS.Core++Font Scale";
         var input = new JObject { ["FavoriteSettings"] = new JObject { ["Content"] = new JArray(
-            new JObject { ["Value"] = english }, new JObject { ["Value"] = external }) } };
+            new JObject { ["Value"] = english }, new JObject { ["Value"] = external },
+            new JObject { ["Value"] = legacy }) } };
         var conf = core.GetType("ExileCore.CorePluginSettings")!;
         var settings = (Newtonsoft.Json.JsonSerializerSettings)core.GetType("ExileCore.SettingsContainer")!
             .GetField("jsonSettings")!.GetValue(null)!;
@@ -69,9 +71,11 @@ internal static class Verify
         var node = conf.GetProperty("FavoriteSettings")!.GetValue(instance)!;
         var entries = ((IList)node.GetType().GetProperty("Content")!.GetValue(node)!).Cast<object>()
             .Select(v => v.GetType().GetProperty("Value")!.GetValue(v)).ToArray();
-        if (!entries.SequenceEqual(new[] { chinese, external })) throw new InvalidDataException("Loading English favorites");
+        if (!entries.SequenceEqual(new[] { chinese, external, "Skill_DPS.Core++字号缩放" }))
+            throw new InvalidDataException("Loading current and previous-version favorites");
         var saved = JObject.FromObject(instance, serializer)["FavoriteSettings"]!["Content"]!;
-        if ((string?)saved[0]!["Value"] != english || (string?)saved[1]!["Value"] != external)
+        if ((string?)saved[0]!["Value"] != english || (string?)saved[1]!["Value"] != external ||
+            (string?)saved[2]!["Value"] != current)
             throw new InvalidDataException("Saving compatible favorite paths");
     }
 

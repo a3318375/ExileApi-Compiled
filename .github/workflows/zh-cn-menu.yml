@@ -23,8 +23,9 @@ jobs:
           fetch-depth: 2
       - uses: actions/checkout@v4
         with:
-          # Original English distribution from upstream v330.10.
-          ref: 8208ad22f3f1ee13244d02a80002052de12a9ce2
+          # Original English distribution from upstream v330.11.
+          repository: exApiTools/ExileApi-Compiled
+          ref: 99e237f207623ed70f1406626090449c4d9be3cb
           path: upstream-input
       - uses: actions/setup-dotnet@v4
         with:

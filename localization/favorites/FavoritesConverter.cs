@@ -11,6 +11,13 @@ public sealed class FavoritesConverter : JsonConverter
     static readonly Dictionary<string, string> ChineseToEnglish = EnglishToChinese
         .ToDictionary(p => p.Value, p => p.Key, StringComparer.Ordinal);
 
+    static FavoritesConverter()
+    {
+        // v330.11 replaced Skill DPS's absolute font size with a scale factor.
+        // Old favorites still point to Font Size. Save them under the current name.
+        EnglishToChinese.Add("Skill_DPS.Core++Font Size", EnglishToChinese["Skill_DPS.Core++Font Scale"]);
+    }
+
     static Dictionary<string, string> LoadMap()
     {
         using var stream = typeof(FavoritesConverter).Assembly.GetManifestResourceStream("Favorites.json")!;

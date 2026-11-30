@@ -3,7 +3,7 @@ Compiled ExileAPI
 
 ### 简体中文菜单
 
-本分支基于上游 v330.10。下载中文版，在 Windows 上解压后运行 `Loader.exe`，按 **F12** 打开或收起菜单。插件列表同时显示中文功能名和英文插件名。[下载简体中文版 ZIP](https://github.com/a3318375/ExileApi-Compiled/archive/refs/heads/zh-cn-menu.zip)
+本分支基于上游 v330.11。下载中文版，在 Windows 上解压后运行 `Loader.exe`，按 **F12** 打开或收起菜单。插件列表同时显示中文功能名和英文插件名。[下载简体中文版 ZIP](https://github.com/a3318375/ExileApi-Compiled/archive/refs/heads/zh-cn-menu.zip)
 
 菜单中的游戏术语参照流亡编年史简体版。译文位于 `localization/zh-CN`，此分支的 GitHub Actions 使用 Windows 从对应的英文版本重新生成中文发行包。[流亡编年史](https://poedb.tw/cn/)
 
